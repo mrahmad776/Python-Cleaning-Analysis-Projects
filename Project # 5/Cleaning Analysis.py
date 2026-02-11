@@ -1,0 +1,13 @@
+import pandas as pd
+df=pd.read_csv("zomato.csv")
+df['rate'] = df['rate'].replace('NEW', pd.NA).str.split('/').str[0].str.strip()
+df['rate'] = pd.to_numeric(df['rate'], errors='coerce')
+print(df['rate'].head())
+df['approx_cost(for two people)'] = df['approx_cost(for two people)'].str.replace(',', '' , regex=False)
+df['approx_cost(for two people)'] = pd.to_numeric(df['approx_cost(for two people)'], errors='coerce')
+print(df['approx_cost(for two people)'].head())
+print(df.info())
+avg_rate=df['rate'].mean()
+df['rate'].fillna(avg_rate,inplace=True)
+print(df.isnull().sum())
+df.to_csv("zomato_cleaned.csv", index=False)        
